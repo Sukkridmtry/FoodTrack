@@ -1,0 +1,40 @@
+# env
+.env
+.env.*
+!.env.example
+
+# node & build
+node_modules/
+**/node_modules/
+dist/
+build/
+.turbo/
+.next/
+out/
+
+# hardhat artifacts
+contracts/artifacts/
+contracts/cache/
+contracts/deployments/
+
+# frontend env
+frontend/.env*
+!frontend/.env.local.example
+
+# misc
+.DS_Store
+
+node_modules/
+artifacts/
+cache/
+dist/
+build/
+.next/
+.turbo/
+.DS_Store
+.env
+.env.local
+.env.development
+.env.production
+deployments/
+
