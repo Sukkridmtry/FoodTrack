@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-start: #0a1810;
+    --bg-end: #051008;
+    --primary: #22c55e;
+    --primary-light: #4ade80;
+    --primary-dark: #16a34a;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    background-attachment: fixed;
+    color: #e8f5e9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    position: relative;
+  }
+  
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(1400px 800px at 10% 20%, rgba(34, 197, 94, 0.15), transparent 60%),
+      radial-gradient(1000px 600px at 90% 80%, rgba(34, 197, 94, 0.1), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border-2 border-emerald-500/20 bg-gradient-to-br from-emerald-950/60 to-emerald-900/30 backdrop-blur-xl shadow-2xl shadow-emerald-500/10 hover:shadow-emerald-400/20 transition-all duration-300 hover:scale-[1.02];
+  }
+  
+  .card-highlight {
+    @apply card ring-2 ring-emerald-400/40 shadow-emerald-400/30 border-emerald-400/40;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 active:scale-95 transition-all duration-200 text-white font-bold shadow-xl shadow-emerald-500/40 hover:shadow-emerald-400/50 border border-emerald-400/30;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-emerald-950/60 hover:bg-emerald-900/70 border-2 border-emerald-500/30 hover:border-emerald-400/50 active:scale-95 transition-all duration-200 text-emerald-100 font-semibold shadow-lg;
+  }
+  
+  .input {
+    @apply w-full px-5 py-3.5 rounded-2xl bg-emerald-950/50 border-2 border-emerald-500/30 text-emerald-50 placeholder:text-emerald-300/50 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:border-emerald-400/60 transition-all shadow-inner;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-emerald-300 via-green-400 to-emerald-300 bg-clip-text text-transparent drop-shadow-lg;
+  }
+  
+  .stat-card {
+    @apply card p-8 flex flex-col gap-3 hover:scale-105 transition-all duration-300 cursor-pointer;
+  }
+  
+  .stat-label {
+    @apply text-sm font-medium text-emerald-300/80 uppercase tracking-wider;
+  }
+  
+  .stat-value {
+    @apply text-5xl font-black bg-gradient-to-br from-emerald-300 to-green-200 bg-clip-text text-transparent;
+  }
+  
+  .timeline-item {
+    @apply relative pl-10 pb-10 border-l-4 border-emerald-500/40 last:border-0 hover:border-emerald-400/70 transition-all duration-300;
+  }
+  
+  .timeline-dot {
+    @apply absolute left-[-13px] top-0 w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-green-500 ring-4 ring-emerald-500/30 shadow-lg shadow-emerald-400/50;
+  }
+  
+  .timeline-dot-pulse {
+    @apply timeline-dot animate-pulse;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30;
+  }
+  
+  .code-display {
+    @apply font-mono text-xs bg-black/40 px-3 py-2 rounded-lg border border-emerald-500/20 overflow-auto;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
