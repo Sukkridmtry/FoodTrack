@@ -21,6 +21,10 @@ contracts/deployments/
 frontend/.env*
 !frontend/.env.local.example
 
+# caches
+frontend/.npm-cache/
+contracts/.npm-cache/
+
 # misc
 .DS_Store
 
